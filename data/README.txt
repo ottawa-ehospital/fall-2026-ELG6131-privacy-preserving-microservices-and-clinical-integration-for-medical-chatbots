@@ -1,0 +1,1 @@
+The V4 Docker importer writes medlineplus.json here. Optional: download the official MedlinePlus compressed health-topic XML ZIP into this directory and run the manual import command in README.md. The official corpus is not bundled. Do not place patient data or secrets here.

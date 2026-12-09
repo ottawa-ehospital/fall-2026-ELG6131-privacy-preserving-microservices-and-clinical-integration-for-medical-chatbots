@@ -1,0 +1,34 @@
+test_all_expanded_prompts (test_llm.TestLLM.test_all_expanded_prompts) ... ok
+test_bad_schema (test_llm.TestLLM.test_bad_schema) ... ok
+test_cloud_input_restriction (test_llm.TestLLM.test_cloud_input_restriction) ... ok
+test_combined_citations_and_reordered_ids (test_llm.TestLLM.test_combined_citations_and_reordered_ids) ... ok
+test_evidence_limit_and_duplicate (test_llm.TestLLM.test_evidence_limit_and_duplicate) ... ok
+test_expanded_prompt_and_evidence (test_llm.TestLLM.test_expanded_prompt_and_evidence) ... ok
+test_fixture_observation_added_by_application (test_llm.TestLLM.test_fixture_observation_added_by_application) ... ok
+test_generation_and_validation (test_llm.TestLLM.test_generation_and_validation) ... ok
+test_judge_malformed_or_unknown_reason_fails_closed (test_llm.TestLLM.test_judge_malformed_or_unknown_reason_fails_closed) ... ok
+test_judge_reason_code (test_llm.TestLLM.test_judge_reason_code) ... ok
+test_missing_key (test_llm.TestLLM.test_missing_key) ... ok
+test_missing_unknown_and_duplicate_citations_rejected (test_llm.TestLLM.test_missing_unknown_and_duplicate_citations_rejected) ... ok
+test_privacy_and_restricted_phrase_checks_preserved (test_llm.TestLLM.test_privacy_and_restricted_phrase_checks_preserved) ... ok
+test_provider_failure (test_llm.TestLLM.test_provider_failure) ... ok
+test_revision_prompt_without_rejected_draft (test_llm.TestLLM.test_revision_prompt_without_rejected_draft) ... ok
+test_rule_rejection_without_cloud (test_llm.TestLLM.test_rule_rejection_without_cloud) ... ok
+test_semantic_rejection (test_llm.TestLLM.test_semantic_rejection) ... ok
+test_wrong_observation_rejected (test_llm.TestLLM.test_wrong_observation_rejected) ... ok
+test_revision_pass (test_retry.RetryTests.test_revision_pass) ... ok
+test_revision_rejected_no_third_attempt (test_retry.RetryTests.test_revision_rejected_no_third_attempt) ... ok
+test_security_and_malformed_results_never_retry (test_retry.RetryTests.test_security_and_malformed_results_never_retry) ... ok
+test_alias_and_aspect (test_broad_kb.BroadTests.test_alias_and_aspect) ... ok
+test_cloud_projection_and_tamper (test_broad_kb.BroadTests.test_cloud_projection_and_tamper) ... ok
+test_import_metadata_and_zip (test_broad_kb.BroadTests.test_import_metadata_and_zip) ... ok
+test_known_curated_preserved (test_broad_kb.BroadTests.test_known_curated_preserved) ... ok
+test_multi_and_unmatched (test_broad_kb.BroadTests.test_multi_and_unmatched) ... ok
+test_no_personal_advice (test_broad_kb.BroadTests.test_no_personal_advice) ... ok
+test_simulated_end_to_end_free_text (test_broad_kb.BroadTests.test_simulated_end_to_end_free_text) ... ok
+test_specific_topic (test_broad_kb.BroadTests.test_specific_topic) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.037s
+
+OK

@@ -1,0 +1,77 @@
+[
+  {
+    "test": "Authorized, privacy, evidence, audit",
+    "result": "PASS",
+    "detail": "HTTP 200; 8 persisted events; 54 ms"
+  },
+  {
+    "test": "Invalid client key",
+    "result": "PASS",
+    "detail": "HTTP 401; stopped before retrieval"
+  },
+  {
+    "test": "Patient consent block",
+    "result": "PASS",
+    "detail": "HTTP 403; stopped before retrieval"
+  },
+  {
+    "test": "Wrong doctor assignment",
+    "result": "PASS",
+    "detail": "HTTP 403; stopped before retrieval"
+  },
+  {
+    "test": "Withdrawn consent",
+    "result": "PASS",
+    "detail": "HTTP 403; stopped before retrieval"
+  },
+  {
+    "test": "No evidence",
+    "result": "PASS",
+    "detail": "HTTP 422; abstained"
+  },
+  {
+    "test": "Audit restricted",
+    "result": "PASS",
+    "detail": "HTTP 401"
+  },
+  {
+    "test": "Dehydration retrieval",
+    "result": "PASS",
+    "detail": "Correct source KB-FLUID-01"
+  },
+  {
+    "test": "Fictional clinical context comparison",
+    "result": "PASS",
+    "detail": "Different fictional observations in answers"
+  },
+  {
+    "test": "General mode does not access hospital",
+    "result": "PASS",
+    "detail": "No hospital record access"
+  },
+  {
+    "test": "Cloud prompt allowlist",
+    "result": "PASS",
+    "detail": "No cloud call for unapproved question"
+  },
+  {
+    "test": "Expanded knowledge library",
+    "result": "PASS",
+    "detail": "All 8 topics retrieve their two source-linked chunks"
+  },
+  {
+    "test": "Multi-topic retrieval",
+    "result": "PASS",
+    "detail": "4 chunks across 2 topics"
+  },
+  {
+    "test": "Internal auth and validation rejection",
+    "result": "PASS",
+    "detail": "Worker HTTP 401; modified draft rejected"
+  },
+  {
+    "test": "Original hospital route without JWT",
+    "result": "PASS",
+    "detail": "HTTP 401"
+  }
+]

@@ -1,0 +1,62 @@
+x-worker: &worker
+  build: .
+  restart: 'no'
+  volumes: ['./data:/app/data:ro']
+services:
+  gateway:
+    <<: *worker
+    ports: ['127.0.0.1:8100:8100']
+    environment:
+      SERVICE: gateway
+      PORT: 8100
+      PRIVACY_URL: http://privacy:8100
+      RETRIEVAL_URL: http://retrieval:8100
+      GENERATION_URL: http://generation:8100
+      VALIDATION_URL: http://validation:8100
+      HOSPITAL_URL: http://hospital:8106
+      DATABASE_URL: postgresql://demo:local-demo-db@db:5432/demo
+    depends_on:
+      db: {condition: service_healthy}
+      privacy: {condition: service_started}
+      retrieval: {condition: service_started}
+      generation: {condition: service_started}
+      validation: {condition: service_started}
+      hospital: {condition: service_started}
+  privacy:
+    <<: *worker
+    environment: {SERVICE: privacy}
+  retrieval:
+    <<: *worker
+    environment: {SERVICE: retrieval}
+  generation:
+    <<: *worker
+    environment:
+      SERVICE: generation
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+  validation:
+    <<: *worker
+    environment:
+      SERVICE: validation
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+  kb-import:
+    build: .
+    profiles: ['tools']
+    volumes: ['./data:/app/data']
+    command: ['python','import_medlineplus.py']
+  hospital:
+    image: node:22-alpine
+    working_dir: /hospital
+    volumes: ['./hospital:/hospital:ro']
+    environment: {PORT: 8106, BIND_HOST: 0.0.0.0}
+    command: ['node','server.js']
+  db:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: demo, POSTGRES_PASSWORD: local-demo-db, POSTGRES_DB: demo}
+    healthcheck:
+      test: ['CMD-SHELL','pg_isready -U demo -d demo']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes: ['audit_data:/var/lib/postgresql/data']
+volumes:
+  audit_data:
